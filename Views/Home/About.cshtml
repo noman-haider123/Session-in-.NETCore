@@ -1,0 +1,17 @@
+﻿@* @inject Microsoft.AspNetCore.Http.IHttpContextAccessor accessor; *@
+@{
+    ViewData["Title"] = "About";
+}
+
+@* @{
+    if (accessor.HttpContext.Session.GetString("key") != null)
+    {
+        <h1>@accessor.HttpContext.Session.GetString("key")</h1>
+        <h1>@accessor.HttpContext.Session.Id</h1>
+    }
+    else
+    {
+        <h1>No Value Found</h1>
+    }
+} *@
+

@@ -1,0 +1,34 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor accessor;
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+@if(accessor.HttpContext.Session.GetString("name") != null && accessor.HttpContext.Session.GetString("email") != null)
+{
+    <h1>@accessor.HttpContext.Session.GetString("name")</h1>
+    <h1>@accessor.HttpContext.Session.GetString("email")</h1>
+}
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+             <a asp-action="Logout" class="btn btn-outline-primary">Logout</a>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @if (TempData["message"] != null)
+    {
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                html: '@TempData["message"]',
+                confirmButtonText: 'OK'
+            })
+        </script>
+    }
+}
